@@ -49,5 +49,12 @@
   <p>
   To see the available collections please view the <a style="min-width: 400px" href="{{ url_for('user_index', user=username) }}">collection list</a>.
   </p>
+  <p>
+    <form method="post" action="{{ url_for('refresh_token') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+      <input type="password" name="login_password"/>
+      <button class="btn btn-success">Refresh token</button>
+    </form>
+  </p>
 </div>
 {% endblock content %}

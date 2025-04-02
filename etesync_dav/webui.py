@@ -116,6 +116,17 @@ def account_list():
     )
 
 
+@app.route("/refresh/", methods=["POST"])
+@login_required
+def refresh_token():
+    username = session["username"]
+    form = RefreshTokenForm(request.form)
+    if form.validate_on_submit():
+        manager.refresh_token(username, form.login_password.data)
+
+    return redirect(url_for("account_list"))
+
+
 @app.route("/user/<string:user>")
 @login_required
 def user_index(user):
@@ -280,6 +291,10 @@ class LoginForm(UsernameForm):
 
 class AddUserForm(LoginForm):
     pass
+
+
+class RefreshTokenForm(FlaskForm):
+    login_password = PasswordField("Account Password", validators=[DataRequired()])
 
 
 class AddUserLegacyForm(LoginForm):
